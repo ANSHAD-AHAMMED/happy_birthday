@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  PARTICLE CANVAS (always visible in bg)     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 1 – OPENING ENVELOPE / LETTER     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-letter" class="section active">
+    <div class="section-inner">
+
+      <!-- Envelope state -->
+      <div id="envelope-wrap" class="envelope-wrap">
+        <div class="envelope-label">
+          <p class="env-to">To: My Best Friend 💌</p>
+          <p class="env-from">From: Anshad</p>
+        </div>
+        <div id="envelope" class="envelope" onclick="openEnvelope()">
+          <div class="env-body">
+            <div class="env-flap"></div>
+            <div class="env-pocket">
+              <div class="env-letter-peek"></div>
+            </div>
+          </div>
+          <p class="env-hint">Click to open ✨</p>
+        </div>
+      </div>
+
+      <!-- Letter state (hidden initially) -->
+      <div id="letter-wrap" class="letter-wrap hidden">
+        <div class="letter-paper">
+          <div class="letter-header">
+            <span class="wax-seal">✉</span>
+          </div>
+          <div id="letter-text" class="letter-text"></div>
+          <div id="letter-signature" class="letter-signature hidden">
+            <span class="signature-name">Anshad</span>
+            <span class="signature-heart">❤️</span>
+          </div>
+          <button id="letter-continue" class="btn-continue hidden" onclick="goToSection('section-memories')">
+            Continue <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 2 – MEMORY WALL                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-memories" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Memory Wall</h2>
+        <p class="section-subtitle">Moments that live rent-free in my head 📸</p>
+      </div>
+      <div class="polaroid-grid">
+        <div class="polaroid" style="--rot:-3deg; --delay:0s">
+          <div class="polaroid-img-wrap"><img src="images\image1.jpeg" alt="Memory 1" loading="lazy" /></div>
+        </div>
+        <div class="polaroid" style="--rot:2deg; --delay:0.1s">
+          <div class="polaroid-img-wrap"><img src="images\image2.jpeg" alt="Memory 2" loading="lazy" /></div>
+        </div>
+        <div class="polaroid" style="--rot:-2deg; --delay:0.2s">
+          <div class="polaroid-img-wrap"><img src="images\image3.jpeg" alt="Memory 3" loading="lazy" /></div>\
+        </div>
+        <div class="polaroid" style="--rot:3deg; --delay:0.3s">
+          <div class="polaroid-img-wrap"><img src="images\image4.jpeg" alt="Memory 4" loading="lazy" /></div>
+        </div>
+      </div>
+      <button class="btn-continue" onclick="goToSection('section-cake')">
+        Continue <span class="arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Photo Modal -->
+  <div id="photo-modal" class="photo-modal" onclick="closeModal()">
+    <div class="photo-modal-inner" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modal-img" src="" alt="" />
+      <p id="modal-caption"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 3 – WISH PORTAL / CAKE            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-cake" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Wish Portal</h2>
+        <p class="section-subtitle">Click each candle to blow it out 🕯️</p>
+      </div>
+
+      <div id="cake-area" class="cake-area">
+        <div class="cake-svg-wrap">
+          <!-- Candles -->
+          <div class="candles-row" id="candles-row">
+            <div class="candle-wrap" data-index="0">
+              <div class="flame" id="flame-0"></div>
+              <div class="candle" onclick="blowCandle(0)"></div>
+            </div>
+            <div class="candle-wrap" data-index="1">
+              <div class="flame" id="flame-1"></div>
+              <div class="candle" onclick="blowCandle(1)"></div>
+            </div>
+            <div class="candle-wrap" data-index="2">
+              <div class="flame" id="flame-2"></div>
+              <div class="candle" onclick="blowCandle(2)"></div>
+            </div>
+            <div class="candle-wrap" data-index="3">
+              <div class="flame" id="flame-3"></div>
+              <div class="candle" onclick="blowCandle(3)"></div>
+            </div>
+            <div class="candle-wrap" data-index="4">
+              <div class="flame" id="flame-4"></div>
+              <div class="candle" onclick="blowCandle(4)"></div>
+            </div>
+          </div>
+          <!-- Cake body -->
+          <div class="cake-body">
+            <div class="cake-top-layer">
+              <div class="cake-decoration">🌸 🎂 🌸</div>
+            </div>
+            <div class="cake-mid-layer"></div>
+            <div class="cake-bot-layer"></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="wish-message" class="wish-message hidden"></div>
+      <div id="wish-continue" class="hidden" style="margin-top:2rem">
+        <button class="btn-continue" onclick="goToSection('section-quiz')">
+          Continue <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 4 – FRIENDSHIP EXAM               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-quiz" class="section">
+    <div class="section-inner">
+      <div class="quiz-header">
+        <div class="quiz-badge">📋 Official Document</div>
+        <h2 class="quiz-title">Friendship Verification Exam</h2>
+        <p class="quiz-subtitle">Passing Marks: <strong>100%</strong></p>
+      </div>
+
+      <!-- Q1 -->
+      <div id="q1" class="quiz-card active-question">
+        <p class="q-number">Question 1 of 4</p>
+        <h3 class="q-text">When is my birthday? 🤔</h3>
+        <div class="q-options" id="q1-options">
+          <button class="q-opt" onclick="answerQ1('July 6')">July 6</button>
+          <button class="q-opt" onclick="answerQ1('December 15')">December 15</button>
+          <button class="q-opt" onclick="answerQ1('January 1')">January 1</button>
+          <button class="q-opt" onclick="answerQ1('I forgot')">I forgot</button>
+        </div>
+        <div id="q1-feedback" class="q-feedback hidden"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div id="q2" class="quiz-card hidden-question">
+        <p class="q-number">Question 2 of 4</p>
+        <h3 class="q-text">I secretly picked one number.<br/><em>Can you read my mind?</em> 🔮</h3>
+        <div class="number-cards" id="number-cards">
+          <button class="number-card" onclick="answerQ2(1)">1</button>
+          <button class="number-card" onclick="answerQ2(2)">2</button>
+          <button class="number-card" onclick="answerQ2(3)">3</button>
+          <button class="number-card" onclick="answerQ2(4)">4</button>
+          <button class="number-card" onclick="answerQ2(5)">5</button>
+          <button class="number-card" onclick="answerQ2(6)">6</button>
+        </div>
+        <div id="q2-feedback" class="q-feedback hidden"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div id="q3" class="quiz-card hidden-question">
+        <p class="q-number">Question 3 of 4</p>
+        <h3 class="q-text">Who is YOUR best friend? 👥</h3>
+        <div class="q-options" id="q3-options">
+          <button class="q-opt" onclick="answerQ3('Anshad')">Me (Anshad)</button>
+          <button class="q-opt" onclick="answerQ3('You')">You</button>
+          <button class="q-opt" onclick="answerQ3('Everyone')">Everyone</button>
+          <button class="q-opt" onclick="answerQ3('No one')">No one</button>
+          <button class="q-opt" onclick="answerQ3('Others')">Others</button>
+        </div>
+        <div id="q3-feedback" class="q-feedback hidden"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div id="q4" class="quiz-card hidden-question">
+        <p class="q-number">Question 4 of 4</p>
+        <h3 class="q-text">Who has MY priority? 💎</h3>
+        <div class="q-options" id="q4-options">
+          <button class="q-opt" onclick="answerQ4('Me')">Me</button>
+          <button class="q-opt" onclick="answerQ4('Everyone')">Everyone</button>
+          <button class="q-opt" onclick="answerQ4('You')">You</button>
+          <button class="q-opt" onclick="answerQ4('No one')">No one</button>
+        </div>
+        <div id="q4-feedback" class="q-feedback hidden"></div>
+      </div>
+
+      <!-- Next button (shown after each answer) -->
+      <div id="quiz-next-wrap" class="hidden" style="margin-top:1.5rem">
+        <button class="btn-continue" id="quiz-next-btn" onclick="advanceQuiz()">
+          Next <span class="arrow">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 5 – FINAL RESULT                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-result" class="section">
+    <div class="section-inner" id="result-inner">
+      <!-- Filled dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  FLOATING GIFT BOX (hidden, appears later) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="gift-box" class="gift-box hidden" onclick="openGift()">
+    🎁
+  </div>
+
+  <!-- Gift Reveal Modal -->
+  <div id="gift-modal" class="gift-modal hidden">
+    <div class="gift-modal-inner">
+      <img id="gift-img" src="images\me.jpeg" alt="Special Gift" class="gift-photo" />
+      <div id="gift-text-1" class="gift-text hidden">
+        You were looking for a special gift...<br/>But the special gift...<br/><strong>was me. 😌</strong>
+      </div>
+      <div id="gift-text-2" class="gift-text hidden">
+        Just kidding...<br/><strong>Happy Birthday ❤️</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  CONFETTI CANVAS                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
